@@ -311,11 +311,40 @@ export const languages = {
 } as const;
 
 // Learning languages the app already supports but that have no /learn page or
-// word lists on the website yet. They appear in the homepage hero chips, the
+// word lists on the website yet (German, French). They appear in the homepage hero chips, the
 // language cards and the roadmap's "Available today" list, but generate no
 // routes, nav links or sitemap entries. When a language's learn page ships,
 // move its entry into `languages` above (and add its copy in copy.ts).
 export const appOnlyLanguages = {
+  french: {
+    slug: 'french',
+    name: 'French',
+    flag: '🇫🇷',
+    displayName: {
+      en: 'French',
+      pl: 'Francuski',
+      nl: 'Frans',
+      ru: 'Французский',
+      it: 'Francese',
+      es: 'Francés',
+      de: 'Französisch',
+      fr: 'Français',
+      cs: 'Francouzština',
+      tr: 'Fransızca'
+    },
+    localName: {
+      en: 'French',
+      pl: 'francuskiego',
+      nl: 'Frans',
+      ru: 'французский',
+      it: 'francese',
+      es: 'francés',
+      de: 'Französisch',
+      fr: 'français',
+      cs: 'francouzštiny',
+      tr: 'Fransızca'
+    }
+  },
   german: {
     slug: 'german',
     name: 'German',
@@ -378,10 +407,10 @@ export const languageSlugs = Object.keys(languages) as LanguageSlug[];
 export const appOnlyLanguageSlugs = Object.keys(appOnlyLanguages) as AppOnlyLanguageSlug[];
 
 // Display order for "supported languages" lists (hero chips, homepage cards,
-// roadmap "Available today"): English first, German second, then the rest.
+// roadmap "Available today"): English first, then German and French, then the rest.
 // Keep the prose lists in copy.ts and llms.txt.ts in the same order.
 export type SupportedLanguageSlug = LanguageSlug | AppOnlyLanguageSlug;
-export const supportedLanguageSlugs: SupportedLanguageSlug[] = ['english', 'german', 'dutch', 'polish', 'russian'];
+export const supportedLanguageSlugs: SupportedLanguageSlug[] = ['english', 'german', 'french', 'dutch', 'polish', 'russian'];
 export const hasLearnPage = (slug: SupportedLanguageSlug): slug is LanguageSlug => slug in languages;
 export const languageInfo = (slug: SupportedLanguageSlug) =>
   hasLearnPage(slug) ? languages[slug] : appOnlyLanguages[slug];
